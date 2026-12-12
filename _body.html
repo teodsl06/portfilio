@@ -585,7 +585,7 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
         </figure>
         <p class="when">Summer 2026 &middot; side project at Robosys</p>
         <h3>RC data-collection boat</h3>
-        <p>A roll-up inflatable dinghy on its way to becoming a remote-controlled camera boat, for collecting real maritime training images. Two trolling motors push it, a servo swings each one to steer, and four cameras on a center pole see all the way around. A coworker and I planned the control system. I wired it and brought it up on the bench myself.</p>
+        <p>A roll-up inflatable dinghy on its way to becoming a remote-controlled camera boat, for collecting real maritime training images. Two trolling motors push it, a servo swings each one to steer, and four cameras on a center pole see all the way around. I designed and planned its control system, then wired it and brought it up on the bench myself.</p>
         <ul>
           <li>Specified and wired the control system end to end: an <b>Axiomatic SAE J1939 I/O controller</b>, Deutsch DTM 12-pin and M12/NMEA&nbsp;2000 connectors, and 120&nbsp;&Omega; termination at both ends of the bus, brought up over a USB-CAN converter.</li>
           <li>Set up all four outputs in Axiomatic&rsquo;s Electronic Assistant as <b>50&nbsp;Hz RC-style PWM</b>: two drive the steering servos, two drive the brushed-motor ESCs.</li>
@@ -682,7 +682,7 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
           </div>
           <h4>Where it stands</h4>
           <p>On the bench the whole chain works from software: the module drives an ESC and a calibrated servo. Next on the list when my internship ended were the second servo and motor, the CAN link from a controller in place of the test constant, and the boat itself. After that, the team wanted dynamic positioning: the boat holding its own position and heading, using GPS and the two motors.</p>
-          <p class="credit">Side project at Robosys with a coworker. The photos and screenshots are from my bench sessions.</p>
+          <p class="credit">Side project at Robosys with a coworker. The control system&rsquo;s design, planning and bring-up were mine, and the photos and screenshots are from my bench sessions.</p>
         </div>
         <button type="button" class="btn open-file" data-open="rc-boat">Wiring, bring-up &amp; screens &rarr;</button>
       </article>
