@@ -704,6 +704,26 @@
   .cad .cad-tip{position:absolute;left:.6rem;bottom:.45rem;right:.6rem;font-family:var(--f-mono);font-size:.62rem;color:var(--ink-3);pointer-events:none;transition:opacity .4s;}
   .cad.cad-touched .cad-tip{opacity:0;}
   .cad.cad-off .cad-cv,.cad.cad-off > .ms-row{display:none;}
+  /* ---- RC boat: control-system diagram and the PWM demo ---- */
+  .sd{display:block;width:100%;max-width:30rem;height:auto;margin:.8rem auto .4rem;}
+  .sd .b{fill:var(--surface-2);stroke:var(--hair);stroke-width:1;}
+  .sd .b.hi{stroke:var(--accent);stroke-width:1.4;}
+  .sd .t{font-family:var(--f-mono);font-size:11.5px;fill:var(--ink);}
+  .sd .s{font-family:var(--f-mono);font-size:10px;fill:var(--ink-3);}
+  .sd .l{stroke:var(--ink-3);stroke-width:1.2;fill:none;}
+  .sd .a{fill:var(--ink-3);}
+  .sd .p{stroke:var(--accent);stroke-width:2.2;fill:none;}
+  .sd .ap{fill:var(--accent);}
+  .sd .m{stroke:var(--ink-3);stroke-width:1.4;stroke-dasharray:4 3;fill:none;}
+  .sd .bus{stroke:var(--c-ais);stroke-width:2.6;fill:none;}
+  .gallery.shots{grid-template-columns:minmax(0,1fr);}
+  .dossier.full .gallery.shots{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;align-items:start;}
+  .pwm .pw-sig{display:block;width:100%;height:auto;margin:.5rem 0 .2rem;background:var(--surface-2);border:1px solid var(--hair);border-radius:2px;}
+  .pwm .pw-sig .ax{stroke:var(--hair);stroke-width:1;fill:none;}
+  .pwm .pw-sig .sg{stroke:var(--accent);stroke-width:2;fill:none;}
+  .pwm .pw-sig .gh{fill:none;stroke:var(--ink-3);stroke-width:1;stroke-dasharray:3 3;}
+  .pwm .pw-sig .tx{font-family:var(--f-mono);font-size:11px;fill:var(--ink-3);}
+  .pwm .pw-sig .tv{font-family:var(--f-mono);font-size:12px;fill:var(--ink);}
   /* ---- sticker cutter: G-code player ---- */
   .gp .gp-cv{position:relative;aspect-ratio:16/11;background:var(--surface-2);border:1px solid var(--hair);border-radius:2px;overflow:hidden;}
   .gp .gp-cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
@@ -1302,18 +1322,111 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
 
       <article class="card" id="rc-boat">
         <figure class="shot">
-          <img src="assets/can-bringup.jpg" alt="Bench setup for the boat's CAN controller: a DC supply reading 12 V, a blue Deutsch DTM connector, test leads, and a thruster clipped in for a live run." loading="lazy" width="1200" height="459">
-          <figcaption>Bench bring-up &mdash; DTM connector, USB-CAN, one thruster on test leads.</figcaption>
+          <img src="assets/can-bringup.jpg" alt="Bench bring-up for the boat's control system: a bench supply set to 12 V, the CAN controller on its blue Deutsch connector, an ESC, and one trolling motor with its head removed, all on test leads." loading="lazy" width="1200" height="459">
+          <figcaption>Bench bring-up: 12&nbsp;V supply, the CAN controller, an ESC and one trolling motor on test leads.</figcaption>
         </figure>
-        <p class="when">2026 &middot; ongoing</p>
+        <p class="when">Summer 2026 &middot; side project at Robosys</p>
         <h3>RC data-collection boat</h3>
-        <p>A retrofit inflatable dinghy turned into a mobile camera platform for gathering real maritime training imagery &mdash; dual electric thrusters with differential steering and a four-camera GMSL rig.</p>
+        <p>A roll-up inflatable dinghy on its way to becoming a remote-controlled camera boat, for collecting real maritime training images. Two trolling motors push it, a servo swings each one to steer, and four cameras on a center pole see all the way around. A coworker and I planned the control system. I wired it and brought it up on the bench myself.</p>
         <ul>
-          <li>Specified and wired the industrial control system end to end: an <b>Axiomatic SAE J1939 I/O controller</b>, Deutsch DTM 12-pin and M12/NMEA 2000 connectors, 120&nbsp;&Omega; bus termination, brought up over a USB-CAN converter.</li>
-          <li>Configured four 50&nbsp;Hz PWM outputs to drive two vectored-steering servos (Pololu jrk&nbsp;G2 position controllers) and two brushed ESCs.</li>
-          <li>Debugged the whole bring-up solo on the bench &mdash; baud-rate and CAN-termination faults, a slipping servo feedback pot, recalibrated feedback and PID.</li>
-          <li>Set <b>fail-safe neutrals</b>: lose signal and the motors stop and the steering centers.</li>
+          <li>Specified and wired the control system end to end: an <b>Axiomatic SAE J1939 I/O controller</b>, Deutsch DTM 12-pin and M12/NMEA&nbsp;2000 connectors, and 120&nbsp;&Omega; termination at both ends of the bus, brought up over a USB-CAN converter.</li>
+          <li>Set up all four outputs in Axiomatic&rsquo;s Electronic Assistant as <b>50&nbsp;Hz RC-style PWM</b>: two drive the steering servos, two drive the brushed-motor ESCs.</li>
+          <li>Debugged the bring-up solo with a bench supply and a multimeter: a baud-rate mismatch, a missing terminator, a loose power lead, and a servo that spun nonstop until I found the <b>Pololu Jrk&nbsp;G2</b> controller inside it and recalibrated it.</li>
+          <li>Set <b>fail-safe neutrals</b>: lose the signal and the motors stop and the steering centers.</li>
         </ul>
+        <div class="more" hidden>
+          <h4>The plan</h4>
+          <p>The boat is for collecting training images for the camera-based vessel detection I worked on at Robosys, so it has to carry four cameras on open water and still pack into a car.</p>
+          <ul>
+            <li><b>Hull:</b> a West Marine roll-up inflatable, 86&nbsp;in long and about 53&nbsp;lb, with a plywood transom and a bench seat.</li>
+            <li><b>Propulsion:</b> two Newport 36&nbsp;lb trolling motors (12&nbsp;V, 29&nbsp;A, saltwater-rated) on a crossbar clamped to the transom. We started with Blue Robotics T200 thrusters and switched, because the trolling motors give three to four times the thrust for less money. Their control heads come off, and each motor runs from its own ESC, so speed and reverse are electronic.</li>
+            <li><b>Steering:</b> a high-torque servo swings each motor through a pushrod linkage, so the two motors can point separately as well as run at different speeds.</li>
+            <li><b>Cameras:</b> my idea was to put all four GMSL cameras on one removable pole in the middle of the boat, 90&deg; apart, instead of an array on the bow. One pole covers 360&deg;, and it lifts out of a socket in the bench seat.</li>
+            <li><b>Power:</b> a 12&nbsp;V, 100&nbsp;Ah LiFePO4 battery, an 80&nbsp;A breaker and a fuse block. Everything comes off by hand, so the boat still rolls up for transport.</li>
+          </ul>
+          <h4>The control system</h4>
+          <p>A laptop running Axiomatic&rsquo;s Electronic Assistant talks J1939 over a USB-CAN converter to one Axiomatic AX030560. That module turns commands into the RC pulses the servos and ESCs already understand, so no Arduino or separate motor driver sits in between.</p>
+          <svg class="sd" viewBox="0 0 420 452" role="img" aria-label="Control system diagram. A laptop running Electronic Assistant connects over USB to a USB-CAN converter, then over a J1939 CAN bus to the Axiomatic AX030560. Its four 50 hertz PWM outputs drive two servos with Jrk G2 controllers inside, which swing the motors, and two Cool 9030 ESCs, which power the two Newport trolling motors. A 12 volt LiFePO4 battery feeds the ESCs through an 80 amp breaker, and the servos and controller through a fuse block.">
+            <rect class="b" x="10" y="12" width="190" height="44" rx="3"/>
+            <text class="t" x="22" y="31">Laptop</text><text class="s" x="22" y="46">Electronic Assistant</text>
+            <rect class="b" x="230" y="12" width="180" height="44" rx="3"/>
+            <text class="t" x="242" y="31">USB-CAN converter</text><text class="s" x="242" y="46">green light = clean bus</text>
+            <line class="l" x1="200" y1="34" x2="223" y2="34"/><polygon class="a" points="223,30 223,38 230,34"/>
+            <text class="s" x="215" y="27" text-anchor="middle">USB</text>
+            <line class="bus" x1="320" y1="56" x2="320" y2="100"/>
+            <text class="s" x="312" y="75" text-anchor="end">CAN bus &middot; J1939</text>
+            <text class="s" x="312" y="88" text-anchor="end">250 kbit/s, 120 &Omega; at each end</text>
+            <rect class="b hi" x="85" y="100" width="250" height="48" rx="3"/>
+            <text class="t" x="97" y="120">Axiomatic AX030560</text><text class="s" x="97" y="137">J1939 controller, 4 outputs</text>
+            <line class="l" x1="210" y1="148" x2="210" y2="172"/>
+            <line class="l" x1="57" y1="172" x2="363" y2="172"/>
+            <text class="s" x="216" y="164">50 Hz PWM, 1&ndash;2 ms pulses</text>
+            <line class="l" x1="57" y1="172" x2="57" y2="189"/><polygon class="a" points="53,189 61,189 57,196"/>
+            <line class="l" x1="159" y1="172" x2="159" y2="189"/><polygon class="a" points="155,189 163,189 159,196"/>
+            <line class="l" x1="261" y1="172" x2="261" y2="189"/><polygon class="a" points="257,189 265,189 261,196"/>
+            <line class="l" x1="363" y1="172" x2="363" y2="189"/><polygon class="a" points="359,189 367,189 363,196"/>
+            <text class="s" x="62" y="187">Out 1</text><text class="s" x="164" y="187">Out 3</text><text class="s" x="266" y="187">Out 4</text><text class="s" x="368" y="187">Out 2</text>
+            <rect class="b" x="10" y="196" width="94" height="44" rx="3"/>
+            <text class="t" x="18" y="215">Servo L</text><text class="s" x="18" y="230">Jrk G2 inside</text>
+            <rect class="b" x="112" y="196" width="94" height="44" rx="3"/>
+            <text class="t" x="120" y="215">ESC L</text><text class="s" x="120" y="230">Cool 9030</text>
+            <rect class="b" x="214" y="196" width="94" height="44" rx="3"/>
+            <text class="t" x="222" y="215">ESC R</text><text class="s" x="222" y="230">Cool 9030</text>
+            <rect class="b" x="316" y="196" width="94" height="44" rx="3"/>
+            <text class="t" x="324" y="215">Servo R</text><text class="s" x="324" y="230">Jrk G2 inside</text>
+            <line class="m" x1="57" y1="240" x2="57" y2="288"/>
+            <line class="p" x1="159" y1="240" x2="159" y2="281"/><polygon class="ap" points="154,281 164,281 159,288"/>
+            <line class="p" x1="261" y1="240" x2="261" y2="281"/><polygon class="ap" points="256,281 266,281 261,288"/>
+            <line class="m" x1="363" y1="240" x2="363" y2="288"/>
+            <text class="s" x="63" y="257">swings it</text><text class="s" x="153" y="280" text-anchor="end">power</text>
+            <text class="s" x="267" y="257">power</text><text class="s" x="357" y="280" text-anchor="end">swings it</text>
+            <rect class="b" x="30" y="288" width="160" height="44" rx="3"/>
+            <text class="t" x="42" y="307">Motor L</text><text class="s" x="42" y="322">Newport 36 lb, 12 V</text>
+            <rect class="b" x="230" y="288" width="160" height="44" rx="3"/>
+            <text class="t" x="242" y="307">Motor R</text><text class="s" x="242" y="322">Newport 36 lb, 12 V</text>
+            <rect class="b" x="10" y="376" width="400" height="40" rx="3"/>
+            <text class="t" x="22" y="393">12 V LiFePO4 &rarr; 80 A breaker &rarr; ESCs</text>
+            <text class="s" x="22" y="408">plus a fuse block for the servos and controller</text>
+            <line class="bus" x1="10" y1="436" x2="30" y2="436"/><text class="s" x="35" y="440">CAN</text>
+            <line class="l" x1="70" y1="436" x2="90" y2="436"/><text class="s" x="95" y="440">signal</text>
+            <line class="p" x1="150" y1="436" x2="170" y2="436"/><text class="s" x="175" y="440">motor power</text>
+            <line class="m" x1="260" y1="436" x2="280" y2="436"/><text class="s" x="285" y="440">mechanical link</text>
+          </svg>
+          <p>Each output turns a command between 0 and 1 into a pulse train. Drag the command to see what the module sends:</p>
+          <div class="ms pwm" data-pwm>
+            <div class="ms-ctls">
+              <label class="ms-ctl"><span>Command <output data-pw="cv">0.50</output></span><input type="range" min="0" max="1" step="0.01" value="0.5" data-pw="cmd"><small>0 = full reverse or full left &middot; 0.5 = stop or center &middot; 1 = full forward or full right</small></label>
+            </div>
+            <svg class="pw-sig" viewBox="0 0 520 150" role="img" aria-label="The output's 50 hertz pulse train for the current command." data-pw="sig"></svg>
+            <div class="ms-cards">
+              <div><span>Duty cycle</span><b data-pw="duty">7.5%</b></div>
+              <div><span>Pulse width</span><b data-pw="pulse">1.50 ms</b></div>
+              <div><span>On an ESC output</span><b data-pw="esc">Stop</b></div>
+              <div><span>On a servo output</span><b data-pw="servo">Center</b></div>
+            </div>
+            <p class="ms-info">With the duty range set to 5&ndash;10% at 50&nbsp;Hz, the command maps onto the standard 1&ndash;2&nbsp;ms RC pulse: 1.5&nbsp;ms stops the motor and centers the servo. I calibrated the servo&rsquo;s controller to these exact pulses, so 1&nbsp;ms and 2&nbsp;ms are its full travel.</p>
+          </div>
+          <h4>Bringing it up on the bench</h4>
+          <p>It was my first time working with industrial CAN, and I did the bring-up on my own, with a bench supply, a multimeter and the datasheets.</p>
+          <ul>
+            <li><b>Getting it on the bus.</b> Electronic Assistant couldn&rsquo;t find the module at first. The AX030560 only auto-detects 250, 500 or 667&nbsp;kbit/s or 1&nbsp;Mbit/s, so I had to switch the converter to 250, the standard J1939 rate. That setting is password-locked, so I got the password from Axiomatic support. Then the module answered, but the converter&rsquo;s status light stayed red until I added the second 120&nbsp;&Omega; terminator. I also tracked down a power lead that wasn&rsquo;t seated and read 0.00&nbsp;A on the supply.</li>
+            <li><b>Setting the outputs.</b> All four became digital PWM at 50&nbsp;Hz, each with a fault value, driven by a test constant I could change by hand.</li>
+            <li><b>Motors.</b> The RadioLink Cool 9030 ESC armed and ran straight off the module&rsquo;s PWM, so the Sabertooth driver we had planned on wasn&rsquo;t needed. It has to see neutral at power-up before it arms, its jumpers are set for forward and reverse with no brake, and the bench supply&rsquo;s current limit had to go above 5&nbsp;A before the motor would turn.</li>
+            <li><b>Steering.</b> The steering servo spun nonstop instead of holding a position, and once it did respond, it ran past its range, crept back and buzzed. Taking off the rear cap showed why: a Pololu Jrk&nbsp;G2 21v3 motor controller inside, set up over mini-USB. The PC couldn&rsquo;t see it until I swapped my charge-only cable for a data cable. In Pololu&rsquo;s utility I ran the feedback wizard (inverted feedback, sensor range 3 to 4092 out of 4095) and the input wizard (RC mode, reading the module&rsquo;s 1003, 1503 and 2003&nbsp;&micro;s pulses). The calibrated servo now centers and holds, quietly. The other one turned out to have a feedback pot that cuts in and out, a hardware fault that needs resoldering or a new unit.</li>
+          </ul>
+          <div class="gallery shots">
+            <figure><img src="assets/boat-bench-can.jpg" alt="The Axiomatic USB-CAN converter with its green status light, the blue AX030560 module on a Deutsch connector, and grey M12 tees on a white bench." loading="lazy" width="680" height="690"><figcaption>The USB-CAN converter (green light means a clean bus) and the blue AX030560, wired through M12 tees.</figcaption></figure>
+            <figure class="wide"><img src="assets/boat-ea-network.png" alt="Axiomatic Electronic Assistant showing the AX030560 on the J1939 CAN network, with its ECU information, setpoint file and bootloader entries." loading="lazy" width="892" height="300"><figcaption>Electronic Assistant finds the AX030560 on the J1939 network.</figcaption></figure>
+            <figure class="wide"><img src="assets/boat-ea-output.png" alt="Electronic Assistant setpoints for Output 1: output type digital PWM, minimum and maximum duty cycle, 50 Hz, control source constant data 3, and an output-at-fault value." loading="lazy" width="1100" height="658"><figcaption>One output&rsquo;s setpoints during testing: digital PWM at 50&nbsp;Hz, driven by test constant 3, with a fault value.</figcaption></figure>
+            <figure><img src="assets/boat-jrk-feedback.png" alt="Jrk G2 feedback setup wizard, step 3: forward extreme 3, reverse extreme 4092." loading="lazy" width="530" height="324"><figcaption>Feedback wizard: the sensor&rsquo;s full range, 3 to 4092.</figcaption></figure>
+            <figure><img src="assets/boat-jrk-input.png" alt="Jrk G2 input setup wizard review: maximum 2989, neutral 2217 to 2292, minimum 1520." loading="lazy" width="760" height="547"><figcaption>Input wizard: the jrk&rsquo;s RC input scaled to the module&rsquo;s pulses.</figcaption></figure>
+            <figure><img src="assets/boat-jrk-status.png" alt="Pololu Jrk G2 utility, status tab: input 2254 (1503 microseconds), target 2637, scaled feedback 2627, error minus 10." loading="lazy" width="642" height="378"><figcaption>The calibrated servo holding center: a 1503&nbsp;&micro;s input and an error of &minus;10 counts.</figcaption></figure>
+          </div>
+          <h4>Where it stands</h4>
+          <p>On the bench the whole chain works from software: the module drives an ESC and a calibrated servo. Next on the list when my internship ended were the second servo and motor, the CAN link from a controller in place of the test constant, and the boat itself. After that, the team wanted dynamic positioning: the boat holding its own position and heading, using GPS and the two motors.</p>
+          <p class="credit">Side project at Robosys with a coworker. The photos and screenshots are from my bench sessions.</p>
+        </div>
+        <button type="button" class="btn open-file" data-open="rc-boat">Wiring, bring-up &amp; screens &rarr;</button>
       </article>
 
       <article class="card" id="door-linkage">
@@ -3148,6 +3261,42 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
       };
     }
 
+    /* ---------- RC boat: what one controller output sends for a given command ---------- */
+    function PwmDemo(root) {
+      function q(k) { return root.querySelector('[data-pw="' + k + '"]'); }
+      var cmd = q('cmd'), sig = q('sig'), x0 = 46, x1 = 508, hi = 36, lo = 104, span = 50;
+      function X(ms) { return (x0 + ms / span * (x1 - x0)).toFixed(1); }
+      function tx(x, y, s, cls, anc) { return '<text x="' + x + '" y="' + y + '" class="' + cls + '"' + (anc ? ' text-anchor="' + anc + '"' : '') + '>' + s + '</text>'; }
+      function side(c, a, b) {
+        var u = (c - 0.5) / 0.5;
+        if (Math.abs(u) < 0.015) return null;
+        return (u < 0 ? a : b) + ', ' + Math.round(Math.abs(u) * 100) + '%';
+      }
+      function draw() {
+        var c = +cmd.value, duty = 5 + 5 * c, w = duty / 100 * 20, starts = [2, 22, 42], d = 'M' + x0 + ' ' + lo;
+        q('cv').textContent = c.toFixed(2);
+        q('duty').textContent = duty.toFixed(1) + '%';
+        q('pulse').textContent = w.toFixed(2) + ' ms';
+        q('esc').textContent = side(c, 'Reverse', 'Forward') || 'Stop';
+        q('servo').textContent = side(c, 'Left', 'Right') || 'Center';
+        starts.forEach(function (t0) { d += ' H' + X(t0) + ' V' + hi + ' H' + X(t0 + w) + ' V' + lo; });
+        d += ' H' + x1;
+        var g = '<line x1="' + x0 + '" y1="' + lo + '" x2="' + x1 + '" y2="' + lo + '" class="ax"/>';
+        g += tx(x0 - 8, hi + 4, '5 V', 'tx', 'end') + tx(x0 - 8, lo + 4, '0 V', 'tx', 'end');
+        g += tx(x1, 16, 'dashed box = 1.5 ms neutral', 'tx', 'end');
+        starts.forEach(function (t0) { g += '<rect x="' + X(t0) + '" y="' + hi + '" width="' + (X(t0 + 1.5) - X(t0)).toFixed(1) + '" height="' + (lo - hi) + '" class="gh"/>'; });
+        g += '<path d="' + d + '" class="sg"/>';
+        g += tx(X(2 + w / 2), hi - 9, w.toFixed(2) + ' ms', 'tv', 'middle');
+        var by = lo + 16;
+        g += '<path d="M' + X(2) + ' ' + (by - 5) + ' V' + by + ' H' + X(22) + ' V' + (by - 5) + '" class="ax"/>';
+        g += tx(((+X(2)) + (+X(22))) / 2, by + 15, '20 ms period = 50 Hz', 'tx', 'middle');
+        sig.innerHTML = g;
+      }
+      cmd.addEventListener('input', draw);
+      draw();
+      return { destroy: function () { cmd.removeEventListener('input', draw); } };
+    }
+
     /* ---------- radar scope ---------- */
     var scope = doc.getElementById('scope');
     if (!scope) return;
@@ -3331,6 +3480,7 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
       each(dBody.querySelectorAll('[data-reflex]'), function (f) { live.push(ReflexGame(f)); });
       each(dBody.querySelectorAll('[data-cad3d]'), function (f) { live.push(Cad3D(f)); });
       each(dBody.querySelectorAll('[data-gcode]'), function (f) { live.push(GcodePlayer(f)); });
+      each(dBody.querySelectorAll('[data-pwm]'), function (f) { live.push(PwmDemo(f)); });
       var c = byId[id];
       dId.textContent = c ? attr(c, 'id') : '';
       dMeta.textContent = c ? attr(c, 'name') + ' · ' + attr(c, 'meta') : '';
