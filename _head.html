@@ -634,6 +634,75 @@
   .more a.dl:hover{border-bottom-width:2px;}
   .more pre.eq{font-family:var(--f-mono);font-size:.8rem;line-height:1.6;background:var(--surface-2);border:1px solid var(--hair-2);border-radius:2px;padding:.5rem .7rem;margin:.5rem 0 0;color:var(--ink);overflow-x:auto;white-space:pre;}
 
+  /* ---- EK 210 game: a playable copy, face drawn from the lid CAD (mm units in the SVG) ---- */
+  .rg .rg-stage{position:relative;max-width:34rem;margin:.4rem auto 0;outline:none;border-radius:6px;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;}
+  .rg .rg-stage:focus-visible{box-shadow:0 0 0 2px var(--accent);}
+  .rg .rg-face{display:block;width:100%;height:auto;}
+  .rg .rg-lcd,.rg .rg-wake{position:absolute;left:26.829%;top:39.036%;width:46.341%;height:18%;}
+  .rg .rg-lcd{display:block;pointer-events:none;}
+  .rg .rg-wake{margin:0;padding:0 .4rem;border:0;background:transparent;color:#AFC0FF;font-family:var(--f-mono);font-size:clamp(.56rem,1.7vw,.74rem);letter-spacing:.04em;cursor:pointer;}
+  .rg .rg-wake:hover{color:#fff;}
+  .rg.woke .rg-wake{display:none;}
+  .rg .rg-hit{fill:transparent;}
+  .rg [data-rg="red"],.rg [data-rg="blue"],.rg [data-rg="power"]{cursor:pointer;touch-action:manipulation;}
+  .rg [data-rg="stick"]{cursor:grab;touch-action:none;}
+  .rg .rg-shade{fill:rgb(14 32 41 / .13);}
+  .rg .rg-lid{fill:#F7F7F3;stroke:#C5CAC7;stroke-width:.5;}
+  .rg .rg-lid-in{fill:none;stroke:#E5E7E2;stroke-width:.6;}
+  .rg .rg-sc path{fill:none;stroke-width:.45;stroke-linecap:round;}
+  .rg .rg-sc-s .h{fill:#7D8287;} .rg .rg-sc-s .t{fill:#C7CBCF;} .rg .rg-sc-s path{stroke:#80858B;}
+  .rg .rg-sc-b .h{fill:#2B2D31;} .rg .rg-sc-b .t{fill:#1D1F22;} .rg .rg-sc-b path{stroke:#4D5157;}
+  .rg .rg-pin{fill:#3A3D41;}
+  .rg .rg-bezel{fill:#17191C;}
+  .rg .rg-bezel-in{fill:none;stroke:#2E3238;stroke-width:.7;}
+  .rg .rg-tab{fill:#2E3238;}
+  .rg .rg-glass{fill:#0B1330;}
+  .rg .rg-hole{fill:#2A2C30;}
+  .rg .rg-cap{transition:transform .07s ease-out;}
+  .rg .rg-cap .c0{fill:#1B1C1F;}
+  .rg .rg-cap .c1{fill:none;stroke:#2E3034;stroke-width:.8;}
+  .rg .rg-cap .c2{fill:#232528;}
+  .rg .rg-cap .gl{fill:#fff;opacity:.07;}
+  .rg .rg-red .rg-ring{fill:#9E1119;} .rg .rg-red .rg-ring2{fill:#C21722;} .rg .rg-red .rg-plunger circle{fill:#E3262F;}
+  .rg .rg-blue .rg-ring{fill:#0E3A9E;} .rg .rg-blue .rg-ring2{fill:#1550D2;} .rg .rg-blue .rg-plunger circle{fill:#2F6DFF;}
+  .rg .rg-gloss{fill:#fff;opacity:.33;}
+  .rg .rg-plunger{transform-box:fill-box;transform-origin:center;transition:transform .06s;}
+  .rg .rg-btn.down .rg-plunger{transform:scale(.88);}
+  .rg .rg-btn.down .rg-gloss{opacity:.16;}
+  .rg .rg-rk{fill:#0F1012;}
+  .rg .rg-rk-o{fill:#2B2D32;} .rg .rg-rk-i{fill:#131417;}
+  .rg.on .rg-rk-o{fill:#131417;} .rg.on .rg-rk-i{fill:#2B2D32;}
+  .rg .rg-rk-m{fill:none;stroke:#C3C7CC;stroke-width:.55;} .rg .rg-rk-m2{fill:#C3C7CC;}
+  .rg .rg-lbl{font-family:var(--f-mono);font-size:3.3px;letter-spacing:.35px;fill:var(--ink-3);}
+  .rg:not(.woke) .rg-rk{animation:rg-pulse 1.6s ease-in-out infinite;}
+  .rg .rg-rocker.nudge .rg-rk{animation:rg-pulse .5s ease 2;}
+  @keyframes rg-pulse{0%,100%{stroke:transparent;stroke-width:0;}50%{stroke:var(--accent);stroke-width:1.4px;}}
+  .rg .rg-stage.rg-shake{animation:rg-rattle .5s linear;}
+  @keyframes rg-rattle{0%{transform:none;}8%{transform:translate(-1.1%,.3%) rotate(-1.1deg);}16%{transform:translate(.8%,-.2%) rotate(.7deg);}24%{transform:translate(-.3%,0) rotate(-.25deg);}34%{transform:none;}46%{transform:translate(1%,.2%) rotate(1deg);}54%{transform:translate(-.7%,-.1%) rotate(-.6deg);}62%{transform:translate(.25%,0) rotate(.2deg);}72%,100%{transform:none;}}
+  .ms.rg .rg-bar{justify-content:center;margin-top:.75rem;}
+  .rg .rg-keys{font-family:var(--f-mono);font-size:.68rem;color:var(--ink-3);}
+  .rg .rg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;}
+  /* ---- 3D view of the game's CAD ---- */
+  .cad .cad-cv{position:relative;aspect-ratio:16/10;background:var(--surface-2);border:1px solid var(--hair);border-radius:2px;overflow:hidden;}
+  .cad .cad-cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none;}
+  .cad .cad-cv canvas:active{cursor:grabbing;}
+  .cad .cad-cv canvas:focus-visible{box-shadow:inset 0 0 0 2px var(--accent);}
+  .cad .cad-msg{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3);pointer-events:none;}
+  .cad.cad-ready .cad-msg{display:none;}
+  .cad .cad-tip{position:absolute;left:.6rem;bottom:.45rem;right:.6rem;font-family:var(--f-mono);font-size:.62rem;color:var(--ink-3);pointer-events:none;transition:opacity .4s;}
+  .cad.cad-touched .cad-tip{opacity:0;}
+  .cad.cad-off .cad-cv,.cad.cad-off > .ms-row{display:none;}
+  /* ---- sticker cutter: G-code player ---- */
+  .gp .gp-cv{position:relative;aspect-ratio:16/11;background:var(--surface-2);border:1px solid var(--hair);border-radius:2px;overflow:hidden;}
+  .gp .gp-cv canvas{position:absolute;inset:0;width:100%;height:100%;display:block;}
+  .gp .gp-msg{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font-family:var(--f-mono);font-size:.72rem;color:var(--ink-3);pointer-events:none;}
+  .gp.gp-ready .gp-msg{display:none;}
+  .gp .gp-scrub{display:block;width:100%;margin:.55rem 0 .15rem;accent-color:var(--accent);}
+  .gp .gp-opts{margin:.2rem 0 .3rem;}
+  .gp .gp-lbl{font-family:var(--f-mono);font-size:.68rem;color:var(--ink-3);}
+  .gp .gp-sw-t{border-top:2px dashed var(--ink-3);}
+  .gp [data-gp="out"]{font-family:var(--f-mono);font-size:.72rem;font-variant-numeric:tabular-nums;min-height:2.4em;}
+
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important;transition:none !important;}
   }
