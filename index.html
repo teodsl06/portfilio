@@ -180,6 +180,14 @@
     font-size:clamp(2.35rem,6.2vw,3.85rem);line-height:1.02;letter-spacing:-.03em;
     margin:.35rem 0 1.1rem;text-wrap:balance;
   }
+  /* small round photo beside the name, sitting a little low */
+  .hero-last{white-space:nowrap;}
+  .hero-pfp{
+    display:inline-block;width:4.5rem;height:4.5rem;margin-left:clamp(.6rem,1.5vw,.95rem);
+    vertical-align:-.42em;border-radius:50%;object-fit:cover;
+    border:2px solid var(--surface);box-shadow:0 0 0 1.5px var(--accent);
+  }
+  @media (max-width:560px){ .hero-pfp{width:3.25rem;height:3.25rem;vertical-align:-.5em;} }
   .hero .role{
     font-family:var(--f-mono);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;
     color:var(--accent);margin:0;
@@ -809,7 +817,7 @@
   <section class="wrap hero">
     <div class="hero-copy">
       <p class="role">Mechanical Engineering &middot; Aerospace &amp; Robotics &middot; Boston University</p>
-      <h1>Teodoro Leite</h1>
+      <h1>Teodoro <span class="hero-last">Leite<img class="hero-pfp" src="assets/portrait-sm.jpg" alt="" width="72" height="72" decoding="async"></span></h1>
       <p class="lede">Mechanical engineering student at BU, focused on aerospace and robotics. I like the whole loop: <strong>model it, simulate it, build it, test it.</strong></p>
       <p class="fix">42&deg;21&prime;N 071&deg;03&prime;W &middot; BOSTON, MA &middot; B.S.M.E. MAY 2028</p>
       <div class="actions">
@@ -847,7 +855,7 @@
           <a class="contact course" href="#sticker-cutter" data-tgt="sticker-cutter" data-id="T07" data-x="253" data-y="369.6" data-brg="214" data-name="Cartesian sticker cutter" data-meta="ME 360 team build · Fall 2026" aria-label="T07, Cartesian sticker cutter: ME 360 team build · Fall 2026"><g transform="translate(253 369.6)"><circle class="echo" r="18"/><circle class="ring" r="15"/><rect class="sym" x="-5.3" y="-5.3" width="10.6" height="10.6" transform="rotate(45)"/><text class="lbl" x="-15" y="4.4" text-anchor="end"><tspan class="lid">T07</tspan><tspan class="nm"> STICKER CUTTER</tspan></text><circle class="hit" r="20"/></g></a>
           <a class="contact course" href="#door-linkage" data-tgt="door-linkage" data-id="T08" data-x="241" data-y="319.2" data-brg="252" data-name="Container-door linkage" data-meta="ME 360 four-bar · Nov 2026" aria-label="T08, Container-door linkage: ME 360 four-bar · Nov 2026"><g transform="translate(241 319.2)"><circle class="echo" r="18"/><circle class="ring" r="15"/><rect class="sym" x="-5.3" y="-5.3" width="10.6" height="10.6" transform="rotate(45)"/><text class="lbl" x="-15" y="4.4" text-anchor="end"><tspan class="lid">T08</tspan><tspan class="nm"> DOOR LINKAGE</tspan></text><circle class="hit" r="20"/></g></a>
           <a class="contact course" href="#motor-speed" data-tgt="motor-speed" data-id="T09" data-x="275.6" data-y="345.9" data-brg="208" data-name="Motor speed control" data-meta="ME 360 cart + SolidWorks Motion · Dec 2026" aria-label="T09, Motor speed control: ME 360 cart + SolidWorks Motion · Dec 2026"><g transform="translate(275.6 345.9)"><circle class="echo" r="18"/><circle class="ring" r="15"/><rect class="sym" x="-5.3" y="-5.3" width="10.6" height="10.6" transform="rotate(45)"/><text class="lbl" x="15" y="4.4" text-anchor="start"><tspan class="lid">T09</tspan><tspan class="nm"> MOTOR SPEED</tspan></text><circle class="hit" r="20"/></g></a>
-          <a class="contact ownship" href="#about" data-tgt="about" data-id="OWN" data-x="300" data-y="300" data-brg="0" data-name="Teodoro Leite" data-meta="Own ship · BU mechanical / aerospace ’28" aria-label="Own ship, Teodoro Leite: Boston University, mechanical and aerospace engineering, class of 2028"><g transform="translate(300 300)"><circle class="ring" r="15"/><circle class="os" r="5.5"/><line class="os" x1="0" y1="-5.5" x2="0" y2="-24"/><text class="lbl" x="0" y="22" text-anchor="middle"><tspan class="nm">OWN SHIP</tspan></text><circle class="hit" r="18"/></g></a>
+          <a class="contact ownship" href="#about" data-tgt="about" data-id="OWN" data-x="300" data-y="300" data-brg="0" data-name="Teodoro Leite" data-meta="Own ship · BU mechanical · aerospace &amp; robotics ’28" aria-label="Own ship, Teodoro Leite: Boston University, mechanical engineering with aerospace and robotics concentrations, class of 2028"><g transform="translate(300 300)"><circle class="ring" r="15"/><circle class="os" r="5.5"/><line class="os" x1="0" y1="-5.5" x2="0" y2="-24"/><text class="lbl" x="0" y="22" text-anchor="middle"><tspan class="nm">OWN SHIP</tspan></text><circle class="hit" r="18"/></g></a>
           <g class="acq" id="acq" transform="translate(300 300)"><g class="acq-b"><path d="M-16 -9V-16H-9M9 -16H16V-9M16 9V16H9M-9 16H-16V9"/></g></g>
           </svg>
         </div>
@@ -882,12 +890,12 @@
         <img src="assets/portrait.jpg" alt="Portrait of Teodoro Leite in a dark suit jacket and white shirt." loading="lazy" width="640" height="640">
       </figure>
       <div class="about-text">
-        <p>I&rsquo;m a mechanical engineering junior at Boston University, concentrating in aerospace. Most of what I build has a sensor or a motor on one end and code on the other. At Robosys Automation this past summer, I turned camera detections into targets on a real ARPA display and wired the CAN control system for a small data-collection boat. One of its steering servos wouldn&rsquo;t hold position, and I spent hours with a multimeter before finding the slipping feedback pot.</p>
+        <p>I&rsquo;m a mechanical engineering junior at Boston University, concentrating in aerospace and robotics. Most of what I build has a sensor or a motor on one end and code on the other. At Robosys Automation this past summer, I turned camera detections into targets on a real ARPA display and wired the CAN control system for a small data-collection boat. One of its steering servos wouldn&rsquo;t hold position, and I spent hours with a multimeter before finding the slipping feedback pot.</p>
         <p>I like connecting theory to something that actually works. My &rsquo;84 Firebird&rsquo;s fan controller went from a breadboard to a board bolted into the car. For Engineers Without Borders, I sized the pump and picked the filter media for a school&rsquo;s borehole in Kenya. In ME&nbsp;360 this fall, I designed the base plate and belt holders for our sticker cutter. Design it, build it, find where it fails, fix it.</p>
         <p>Next summer I want an aerospace, defense or robotics internship. The tracking and station-keeping problems in maritime autonomy show up again in drones and spacecraft, and that overlap is what pulls me toward aerospace.</p>
         <dl class="about-facts">
           <div><dt>Based in</dt><dd>Boston, MA</dd></div>
-          <div><dt>Studying</dt><dd>B.S.&nbsp;Mechanical Engineering, aerospace &middot; BU&nbsp;&rsquo;28</dd></div>
+          <div><dt>Studying</dt><dd>B.S.&nbsp;Mechanical Engineering, aerospace &amp; robotics &middot; BU&nbsp;&rsquo;28</dd></div>
           <div><dt>Languages</dt><dd>English, Portuguese (native)</dd></div>
           <div><dt>Open to</dt><dd>Summer 2027 internships</dd></div>
         </dl>
@@ -968,7 +976,7 @@
           <ul>
             <li>Ran the <b>hydraulic analysis</b> for a 150&nbsp;m borehole serving 1,100 people: 70&nbsp;m total dynamic head, and 11.4&nbsp;psi of gravity delivery at the tap stands with no booster pump.</li>
             <li>Sized the pump <b>against its own curve</b> rather than its rated point &mdash; ~11&nbsp;m&sup3;/hr at our 70&nbsp;m operating head, meeting 22,000&nbsp;L/day in two hours inside an eight-hour solar window.</li>
-            <li>Ran the <b>media trade study</b> for defluoridation and kept hydroxylapatite over activated alumina, whose aluminium leaching risk is hard to justify on a school&rsquo;s only drinking water. Carman-Kozeny put head loss at 0.37&nbsp;m against 9&nbsp;m available, so the filter runs on gravity.</li>
+            <li>Ran the <b>media trade study</b> for defluoridation and kept hydroxylapatite over activated alumina, whose aluminum leaching risk is hard to justify on a school&rsquo;s only drinking water. Carman-Kozeny put head loss at 0.37&nbsp;m against 9&nbsp;m available, so the filter runs on gravity.</li>
             <li>Checked the 9&nbsp;kW solar array against the 4&nbsp;kW pump, and wrote up the Phase&nbsp;1 storage shortfall with a number on it rather than leaving it to be discovered on site.</li>
             <li>Produced the SolidWorks elevation, site plan and flow schematic the build works from.</li>
           </ul>
