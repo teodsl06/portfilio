@@ -18,8 +18,11 @@
   <section class="wrap hero">
     <div class="hero-copy">
       <p class="role">Mechanical Engineering &middot; Aerospace &amp; Robotics &middot; Boston University</p>
-      <h1>Teodoro <span class="hero-last">Leite<img class="hero-pfp" src="__ASSET:portrait-sm.jpg__" alt="" width="72" height="72" decoding="async"></span></h1>
-      <p class="lede">Mechanical engineering student at BU, focused on aerospace and robotics. I like the whole loop: <strong>model it, simulate it, build it, test it.</strong></p>
+      <h1>Teodoro Leite</h1>
+      <div class="hero-intro">
+        <p class="lede">Mechanical engineering student at BU, focused on aerospace and robotics. I like the whole loop: <strong>model it, simulate it, build it, test it.</strong></p>
+        <img class="hero-pfp" src="__ASSET:portrait.jpg__" alt="" width="116" height="116" decoding="async">
+      </div>
       <p class="fix">42&deg;21&prime;N 071&deg;03&prime;W &middot; BOSTON, MA &middot; B.S.M.E. MAY 2028</p>
       <div class="actions">
         <button type="button" class="btn primary copy-email" data-email="teodoroleite38@gmail.com">Copy email</button>
@@ -93,7 +96,7 @@
         <img src="__ASSET:portrait.jpg__" alt="Portrait of Teodoro Leite in a dark suit jacket and white shirt." loading="lazy" width="640" height="640">
       </figure>
       <div class="about-text">
-        <p>I&rsquo;m a mechanical engineering junior at Boston University, concentrating in aerospace and robotics. Most of what I build has a sensor or a motor on one end and code on the other. At Robosys Automation this past summer, I turned camera detections into targets on a real ARPA display and wired the CAN control system for a small data-collection boat. One of its steering servos wouldn&rsquo;t hold position, and I spent hours with a multimeter before finding the slipping feedback pot.</p>
+        <p>I&rsquo;m a mechanical engineering junior at Boston University, concentrating in aerospace and robotics. Most of what I build has a sensor or a motor on one end and code on the other. At Robosys Automation this past summer, I turned camera detections into targets on a real ARPA display, and designed and wired the CAN control system for a small data-collection boat. One of its steering servos spun nonstop instead of holding position until I opened it up, found a motor controller inside and recalibrated it.</p>
         <p>I like connecting theory to something that actually works. My &rsquo;84 Firebird&rsquo;s fan controller went from a breadboard to a board bolted into the car. For Engineers Without Borders, I sized the pump and picked the filter media for a school&rsquo;s borehole in Kenya. In ME&nbsp;360 this fall, I designed the base plate and belt holders for our sticker cutter. Design it, build it, find where it fails, fix it.</p>
         <p>Next summer I want an aerospace, defense or robotics internship. The tracking and station-keeping problems in maritime autonomy show up again in drones and spacecraft, and that overlap is what pulls me toward aerospace.</p>
         <dl class="about-facts">
@@ -949,8 +952,8 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
         <h3>Trammel of Archimedes</h3>
         <p>The lab project for Manufacturing Processes, made part by part in BU&rsquo;s EPIC shop. Two sliders run in a cross-shaped track, a clear arm links them, and the brass knob on the end of the arm travels around an ellipse.</p>
         <ul>
-          <li>The red back, engraved with my name, and the clear arm are <b>laser cut</b>. The brass knob was turned on the <b>CNC lathe</b>.</li>
-          <li>Four white blocks screw to the back and leave a <b>T-slot track</b> between them in the shape of a plus sign, so each slider can only run along its own slot.</li>
+          <li>Made on four machines: the <b>laser cutter</b> for the back, the arm and my name, a <b>manual mill</b> for the white blocks, the <b>CNC lathe</b> for the brass knob, and the <b>injection-molding machine</b> for the feet.</li>
+          <li>The four HDPE blocks screw to the back and leave a <b>T-slot track</b> between them in the shape of a plus sign, so each slider can only run along its own slot.</li>
           <li>Everyone in the class built the same design, so I wrote up <b>what I&rsquo;d change</b> after building and using mine.</li>
         </ul>
         <div class="more" hidden>
@@ -970,11 +973,24 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
           <h4>How it works</h4>
           <p>Each slider is trapped in one slot, so one can only move up and down and the other only side to side. The arm is pinned to both, which leaves it just one way to move: as the knob goes around, each slider shuttles back and forth through the center, and every point on the arm traces an ellipse. The knob&rsquo;s ellipse is twice its distance to one pin across, and twice its distance to the other pin tall.</p>
 
+          <h4>Parts and machines</h4>
+          <div class="parts-wrap"><table class="parts">
+            <thead><tr><th>Part</th><th>Material</th><th>How it&rsquo;s made</th></tr></thead>
+            <tbody>
+              <tr><td>Back, with my name</td><td>Red acrylic</td><td>Laser cut and engraved</td></tr>
+              <tr><td>Arm</td><td>Clear acrylic</td><td>Laser cut</td></tr>
+              <tr><td>Track blocks (4)</td><td>HDPE</td><td>Milled on a manual mill</td></tr>
+              <tr><td>Knob</td><td>Brass</td><td>Turned on the CNC lathe</td></tr>
+              <tr><td>Feet (2)</td><td>Black plastic</td><td>Injection molded in the lab</td></tr>
+              <tr><td>Sliders and screws</td><td>Metal</td><td>Provided by the course</td></tr>
+            </tbody>
+          </table></div>
+
           <h4>What I&rsquo;d change</h4>
           <ul>
-            <li><b>Tighten the arm&rsquo;s screws.</b> The nuts on the screws through the clear arm aren&rsquo;t tight enough, so the arm has play. Lock nuts set just snug would hold it steady without binding the pivot.</li>
-            <li><b>Redesign the feet.</b> They&rsquo;re hard to put on and take off. A slightly wider slot, with a chamfer to guide the back in, would make them easy to fit and still hold it upright.</li>
-            <li><b>Tighten the brass knob&rsquo;s fit.</b> It has too much clearance, so it&rsquo;s very loose. A tighter tolerance on the knob&rsquo;s bore would take out the wobble.</li>
+            <li><b>Lock the arm&rsquo;s screws.</b> Spin the arm one way and a screw slowly unscrews itself; go too far the other way and it tightens until the arm binds and won&rsquo;t move. A drop of threadlocker like Loctite on the threads would hold each screw where it&rsquo;s set, so the arm turns on the screw instead of turning it.</li>
+            <li><b>Redesign the feet.</b> They&rsquo;re hard to put on and take off. Since they&rsquo;re injection molded, the fix goes in the mold: a slightly wider slot, with a chamfer to guide the back in, so they slide on easily and still hold it upright.</li>
+            <li><b>Tighten the brass knob&rsquo;s fit.</b> It has too much clearance, so it&rsquo;s very loose. Holding a tighter tolerance on the knob&rsquo;s bore at the lathe would take out the wobble.</li>
           </ul>
           <p class="credit">Same design for everyone in ME&nbsp;358. This one is mine, and so are the photos and the video.</p>
         </div>
@@ -1023,7 +1039,7 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
       <div>
         <h3>Fabrication</h3>
         <ul class="chips">
-          <li>CNC milling</li><li>CNC lathe</li><li>Laser cutting</li><li>Waterjet</li><li>Welding</li><li>Casting</li><li>Injection molding</li><li>Thermoforming</li><li>3D printing</li><li>Measurement</li>
+          <li>CNC milling</li><li>Manual milling</li><li>CNC lathe</li><li>Laser cutting</li><li>Waterjet</li><li>Welding</li><li>Casting</li><li>Injection molding</li><li>Thermoforming</li><li>3D printing</li><li>Measurement</li>
         </ul>
       </div>
       <div>
@@ -1062,7 +1078,7 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
         </div>
         <div>
           <h4 style="font-family:var(--f-mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin:0;font-weight:500;">Shop</h4>
-          <p style="margin:0;color:var(--ink-2);">Cleared for BU&rsquo;s Engineering Product Innovation Center (EPIC). Manufacturing Processes (ME&nbsp;358) put me through twelve weekly EPIC labs: CNC milling, CNC lathe, laser cutting, sheet-metal waterjet, welding, casting, injection molding and thermoforming, measurement, fastening and secondary operations. The lab project was a <a class="inl" href="#trammel">trammel of Archimedes</a>: a laser-cut red back and clear arm, four white blocks, and a brass knob turned on the CNC lathe.</p>
+          <p style="margin:0;color:var(--ink-2);">Cleared for BU&rsquo;s Engineering Product Innovation Center (EPIC). Manufacturing Processes (ME&nbsp;358) put me through twelve weekly EPIC labs: CNC milling, CNC lathe, laser cutting, sheet-metal waterjet, welding, casting, injection molding and thermoforming, measurement, fastening and secondary operations. The lab project was a <a class="inl" href="#trammel">trammel of Archimedes</a>: a laser-cut acrylic back and arm, four HDPE blocks milled on a manual mill, a brass knob turned on the CNC lathe, and injection-molded feet.</p>
         </div>
       </div>
     </div>
