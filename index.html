@@ -735,6 +735,55 @@
   .gp .gp-sw-t{border-top:2px dashed var(--ink-3);}
   .gp [data-gp="out"]{font-family:var(--f-mono);font-size:.72rem;font-variant-numeric:tabular-nums;min-height:2.4em;}
 
+  /* ---- reflex game: how to play ---- */
+  .rg-how{margin:.6rem 0 .9rem;padding:.8rem .9rem .9rem;border:1px solid var(--hair);border-radius:3px;background:var(--surface-2);}
+  .rg-how-h{margin:0 0 .35rem;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+  .rg-steps{margin:0 0 .5rem;padding-left:1.25rem;}
+  .rg-steps li{margin:.12rem 0;}
+  .rg-ctl{margin:.25rem 0 .7rem;font-size:.92rem;}
+  .rg-how kbd{font-family:var(--f-mono);font-size:.78em;padding:0 .3rem;margin:0 .06rem;border:1px solid var(--hair);border-bottom-width:2px;border-radius:3px;background:var(--ground);}
+  .rg-modes{display:grid;gap:.5rem;grid-template-columns:minmax(0,1fr);}
+  .dossier.full .rg-modes{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .rg-modes > div{padding:.55rem .7rem;border:1px solid var(--hair);border-left:3px solid var(--accent);border-radius:2px;background:var(--ground);}
+  .rg-modes b{display:block;font-family:var(--f-mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;}
+  .rg-modes p{margin:.25rem 0 0;font-size:.9rem;}
+
+  /* ---- photo viewer ---- */
+  img.zoomable{cursor:zoom-in;}
+  img.zoomable:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  html.lb-open{overflow:hidden;}
+  .lb{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:3.3rem 3.8rem 1.3rem;background:rgb(2 10 16 / .96);opacity:0;transition:opacity .2s ease;}
+  .lb.on{opacity:1;}
+  .lb[hidden]{display:none;}
+  .lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:.65rem;max-width:100%;max-height:100%;}
+  .lb-img{display:block;max-width:100%;max-height:calc(100vh - 8.5rem);max-height:calc(100dvh - 8.5rem);width:auto;height:auto;border-radius:2px;background:#F3F8F9;box-shadow:0 24px 70px -24px #000;}
+  .lb-cap{max-width:52rem;margin:0;text-align:center;color:#DDEBF0;font-size:.9rem;line-height:1.45;}
+  .lb-cap[hidden]{display:none;}
+  .lb-n{position:absolute;top:1.05rem;left:1.1rem;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;color:#8FB9C6;}
+  .lb-btn{position:absolute;background:rgb(4 19 28 / .78);border:1px solid #234b5c;color:#DDEBF0;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .7rem;border-radius:2px;cursor:pointer;}
+  .lb-btn:hover,.lb-btn:focus-visible{border-color:#FF62A8;color:#FF62A8;outline:none;}
+  .lb-btn[hidden]{display:none;}
+  .lb-x{top:.7rem;right:.8rem;}
+  .lb-prev,.lb-next{top:50%;transform:translateY(-50%);font-size:.9rem;padding:.95rem .75rem;}
+  .lb-prev{left:.6rem;}
+  .lb-next{right:.6rem;}
+  @media (max-width:620px){ .lb{padding:3.2rem .5rem 1rem;} .lb-prev,.lb-next{padding:.8rem .55rem;} }
+
+  /* ---- first visit: the simulations ---- */
+  .sims{position:fixed;z-index:30;right:1rem;bottom:1rem;width:min(22rem,calc(100vw - 2rem));padding:.85rem .95rem .8rem;background:var(--ground);color:var(--ink);border:1px solid var(--hair);border-top:3px solid var(--accent);border-radius:4px;box-shadow:0 18px 50px -20px rgb(0 0 0 / .6);opacity:0;transform:translateY(1rem);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1);}
+  .sims.on{opacity:1;transform:none;}
+  .sims[hidden],html.dossier-open .sims,html.lb-open .sims{display:none;}
+  .sims-x{position:absolute;top:.3rem;right:.35rem;background:none;border:0;color:var(--ink-3);font-size:1.3rem;line-height:1;padding:.3rem .45rem;cursor:pointer;}
+  .sims-x:hover,.sims-x:focus-visible{color:var(--accent);}
+  .sims-k{margin:0;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+  .sims-h{margin:.15rem 1.6rem .5rem 0;font-weight:600;font-size:.95rem;line-height:1.35;}
+  .sims-list{list-style:none;margin:0;padding:0;display:grid;gap:.22rem;}
+  .sims-list button{display:flex;justify-content:space-between;align-items:center;gap:.6rem;width:100%;text-align:left;padding:.3rem .6rem;background:var(--surface-2);border:1px solid var(--hair);border-radius:3px;color:var(--ink);font:inherit;font-size:.86rem;line-height:1.35;cursor:pointer;}
+  .sims-list button::after{content:"\2192";color:var(--accent);}
+  .sims-list button:hover,.sims-list button:focus-visible{border-color:var(--accent);outline:none;}
+  .sims-f{margin:.55rem 0 0;font-size:.76rem;color:var(--ink-3);}
+  @media (max-width:560px){ .sims{left:.6rem;right:.6rem;bottom:.6rem;width:auto;} }
+
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important;transition:none !important;}
   }
@@ -1508,6 +1557,20 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
         <div class="more" hidden>
           <h4>Play it</h4>
           <p>This copy runs the game&rsquo;s own logic, ported from our Arduino code to JavaScript: the same modes, prompts, timers and high-score rules. The face is drawn to scale from the lid CAD, and the red and blue buttons and the power switch sit where they are on the sides of the real box.</p>
+          <div class="rg-how">
+            <p class="rg-how-h">How to play</p>
+            <ol class="rg-steps">
+              <li><b>Turn it on:</b> click the power switch on the top edge of the box.</li>
+              <li><b>Pick a mode:</b> push the joystick left or right.</li>
+              <li><b>Start:</b> press the red button.</li>
+            </ol>
+            <p class="rg-ctl"><b>Controls.</b> With a mouse or a finger, tap the buttons, and tap the edge of the joystick (or drag it) to push it that way. With a keyboard, click the game once, then use the arrow keys or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> for the joystick (up is forward, down is backward), <kbd>Z</kbd> for red, <kbd>X</kbd> for blue and <kbd>P</kbd> for power.</p>
+            <div class="rg-modes">
+              <div><b>Classic</b><p>The screen calls out one move: red, blue, forward, backward, left or right. Make it before the timer runs out. You start with 3.8 seconds, and every round takes 0.2 seconds off, down to 1 second. One wrong or late move ends the game, so your score is how many you got in a row.</p></div>
+              <div><b>Memory</b><p>Watch a sequence of moves on the screen, then repeat it in the same order. It starts at one move and gets one longer every round you get right. A wrong move, or taking too long, ends it.</p></div>
+              <div><b>Score Rush</b><p>You get 30 seconds. Make as many correct moves as you can, and finish with 15 or more to win. One wrong move ends the run right away.</p></div>
+            </div>
+          </div>
           <div class="ms rg" data-reflex>
             <div class="rg-stage" tabindex="0" role="group" aria-label="Playable copy of the game. Arrow keys or W A S D move the joystick, Z or J presses red, X or K presses blue, P flips the power switch.">
               <svg class="rg-face" viewBox="-82 -78 164 140" aria-hidden="true">
@@ -1567,7 +1630,7 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
               <button type="button" class="ms-btn" data-rg="snd" aria-pressed="false">Sound off</button>
               <span class="rg-keys">Arrows or WASD = stick &middot; Z = red &middot; X = blue &middot; P = power</span>
             </div>
-            <p class="ms-info">With a mouse or a finger: tap the buttons, and tap the edge of the stick (or drag it) to push it that way. Scores save in your browser, the way the real box saved them to EEPROM. The record on the real box is 79 in Classic, in the photo at the top. One change from the original: in Memory the screen blinks between moves, so a repeated move still reads as two with the sound off.</p>
+            <p class="ms-info">Each mode keeps its own high score in your browser, the way the real box saved them to EEPROM. The record on the real box is 79 in Classic, in the photo at the top. One change from the original: in Memory the screen blinks between moves, so a repeated move still reads as two with the sound off.</p>
             <div class="rg-sr" data-rg="sr" aria-live="polite"></div>
           </div>
           <h4>How it plays</h4>
@@ -1792,6 +1855,20 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
     <button type="button" id="dossier-prev"></button>
     <button type="button" id="dossier-next"></button>
   </nav>
+</aside>
+
+<aside class="sims" id="sims" hidden aria-labelledby="sims-h">
+  <button type="button" class="sims-x" aria-label="Dismiss">&times;</button>
+  <p class="sims-k">Interactive</p>
+  <p class="sims-h" id="sims-h">Some of these projects run right here in your browser.</p>
+  <ul class="sims-list">
+    <li><button type="button" data-sim="arcade">Play the reflex &amp; memory game</button></li>
+    <li><button type="button" data-sim="motor-speed">Run the motor speed simulator</button></li>
+    <li><button type="button" data-sim="sticker-cutter">Replay the sticker cutter&rsquo;s G-code</button></li>
+    <li><button type="button" data-sim="door-linkage">Move the four-bar door linkage</button></li>
+    <li><button type="button" data-sim="rc-boat">Try the RC boat&rsquo;s signal demo</button></li>
+  </ul>
+  <p class="sims-f">Click any photo to see it bigger.</p>
 </aside>
 
 <script>
@@ -3546,6 +3623,119 @@ N back  = (W/2)(1 + a·h / (g·w))</pre>
     dPrev.addEventListener('click', function () { hop(attr(dPrev, 'go')); });
     dNext.addEventListener('click', function () { hop(attr(dNext, 'go')); });
     window.addEventListener('popstate', function () { if (dossier.classList.contains('on')) { pushed = false; closeDossier(true); } });
+
+    /* ---------- photo viewer: click any photo to see it bigger ---------- */
+    var ZSEL = 'figure img';
+    each(doc.querySelectorAll(ZSEL), function (img) {
+      img.classList.add('zoomable');
+      img.setAttribute('tabindex', '0');
+      img.setAttribute('role', 'button');
+      img.setAttribute('aria-label', 'Enlarge photo: ' + (img.getAttribute('alt') || ''));
+    });
+    var lb = doc.createElement('div');
+    lb.className = 'lb'; lb.hidden = true;
+    lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Enlarged photo');
+    lb.innerHTML = '<figure class="lb-fig"><img class="lb-img" alt=""><figcaption class="lb-cap"></figcaption></figure>' +
+      '<span class="lb-n"></span>' +
+      '<button type="button" class="lb-btn lb-x" aria-label="Close the photo">Esc &times;</button>' +
+      '<button type="button" class="lb-btn lb-prev" aria-label="Previous photo">&#9664;</button>' +
+      '<button type="button" class="lb-btn lb-next" aria-label="Next photo">&#9654;</button>';
+    doc.body.appendChild(lb);
+    var lbImg = lb.querySelector('.lb-img'), lbCap = lb.querySelector('.lb-cap'), lbN = lb.querySelector('.lb-n');
+    var lbX = lb.querySelector('.lb-x'), lbP = lb.querySelector('.lb-prev'), lbF = lb.querySelector('.lb-next');
+    var lbSet = [], lbAt = 0, lbBack = null, lbHide = 0;
+    function zoomable(el) { return el && el.tagName === 'IMG' && el.classList.contains('zoomable') && !lb.contains(el); }
+    function lbShow(i) {
+      lbAt = (i + lbSet.length) % lbSet.length;
+      var img = lbSet[lbAt], fig = img.closest('figure'), cap = fig ? fig.querySelector('figcaption') : null;
+      lbImg.src = img.currentSrc || img.src;
+      lbImg.alt = img.getAttribute('alt') || '';
+      lbCap.textContent = cap ? cap.textContent : '';
+      lbCap.hidden = !cap;
+      var many = lbSet.length > 1;
+      lbP.hidden = !many; lbF.hidden = !many;
+      lbN.textContent = many ? (lbAt + 1) + ' / ' + lbSet.length : '';
+    }
+    function lbOpen(img) {
+      var box = img.closest('article, #dossier-body, section') || img.parentNode;
+      lbSet = Array.prototype.filter.call(box.querySelectorAll(ZSEL), function (el) { return !el.closest('[hidden]'); });
+      if (lbSet.indexOf(img) < 0) lbSet = [img];
+      lbBack = img;
+      window.clearTimeout(lbHide);
+      lbShow(lbSet.indexOf(img));
+      lb.hidden = false;
+      void lb.getBoundingClientRect();
+      lb.classList.add('on');
+      root.classList.add('lb-open');
+      lbX.focus({ preventScroll: true });
+    }
+    function lbClose() {
+      if (!lb.classList.contains('on')) return;
+      lb.classList.remove('on');
+      root.classList.remove('lb-open');
+      lbHide = window.setTimeout(function () { lb.hidden = true; lbImg.removeAttribute('src'); }, reduce ? 0 : 200);
+      if (lbBack && lbBack.isConnected) lbBack.focus({ preventScroll: true });
+      lbBack = null;
+    }
+    doc.addEventListener('click', function (e) { if (zoomable(e.target)) { e.preventDefault(); lbOpen(e.target); } });
+    doc.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && zoomable(e.target)) { e.preventDefault(); lbOpen(e.target); }
+    });
+    // capture on window so Escape and Tab reach the viewer before the dossier's own handler
+    window.addEventListener('keydown', function (e) {
+      if (!lb.classList.contains('on')) return;
+      if (e.key === 'Escape') lbClose();
+      else if (e.key === 'ArrowRight' && lbSet.length > 1) lbShow(lbAt + 1);
+      else if (e.key === 'ArrowLeft' && lbSet.length > 1) lbShow(lbAt - 1);
+      else if (e.key === 'Tab') {
+        var f = [lbX, lbP, lbF].filter(function (b) { return !b.hidden; });
+        var k = f.indexOf(doc.activeElement);
+        f[(k + (e.shiftKey ? -1 : 1) + f.length) % f.length].focus();
+      } else return;
+      e.preventDefault(); e.stopPropagation();
+    }, true);
+    lbX.addEventListener('click', lbClose);
+    lbP.addEventListener('click', function () { lbShow(lbAt - 1); });
+    lbF.addEventListener('click', function () { lbShow(lbAt + 1); });
+    lb.addEventListener('click', function (e) { if (e.target === lb || e.target.classList.contains('lb-fig')) lbClose(); });
+    lb.addEventListener('wheel', function (e) { e.preventDefault(); }, { passive: false });
+    var tX = 0, tY = 0, tOk = false;
+    lb.addEventListener('touchstart', function (e) {
+      tOk = e.touches.length === 1 && !(window.visualViewport && window.visualViewport.scale > 1.01);
+      if (tOk) { tX = e.touches[0].clientX; tY = e.touches[0].clientY; }
+    }, { passive: true });
+    lb.addEventListener('touchend', function (e) {
+      if (!tOk || !e.changedTouches.length) return;
+      var dx = e.changedTouches[0].clientX - tX, dy = e.changedTouches[0].clientY - tY;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > 1.5 * Math.abs(dy) && lbSet.length > 1) lbShow(lbAt + (dx < 0 ? 1 : -1));
+      else if (dy > 90 && dy > 1.5 * Math.abs(dx)) lbClose();
+    });
+    window.addEventListener('popstate', lbClose);
+
+    /* ---------- first visit: point out the simulations ---------- */
+    var sims = doc.getElementById('sims');
+    if (sims) {
+      var SIMS_KEY = 'sims-note', seen = false;
+      try { seen = localStorage.getItem(SIMS_KEY) === '1'; } catch (e) {}
+      var simsDone = function () {
+        try { localStorage.setItem(SIMS_KEY, '1'); } catch (e) {}
+        sims.classList.remove('on');
+        window.setTimeout(function () { sims.hidden = true; }, reduce ? 0 : 350);
+      };
+      sims.querySelector('.sims-x').addEventListener('click', simsDone);
+      each(sims.querySelectorAll('[data-sim]'), function (b) {
+        b.addEventListener('click', function () {
+          var id = attr(b, 'sim');
+          simsDone();
+          openDossier(id, doc.querySelector('#' + id + ' .open-file'));
+        });
+      });
+      if (!seen) window.setTimeout(function () {
+        sims.hidden = false;
+        void sims.getBoundingClientRect();
+        sims.classList.add('on');
+      }, 1200);
+    }
   })();
 </script>
 </body></html>

@@ -723,6 +723,55 @@
   .gp .gp-sw-t{border-top:2px dashed var(--ink-3);}
   .gp [data-gp="out"]{font-family:var(--f-mono);font-size:.72rem;font-variant-numeric:tabular-nums;min-height:2.4em;}
 
+  /* ---- reflex game: how to play ---- */
+  .rg-how{margin:.6rem 0 .9rem;padding:.8rem .9rem .9rem;border:1px solid var(--hair);border-radius:3px;background:var(--surface-2);}
+  .rg-how-h{margin:0 0 .35rem;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);}
+  .rg-steps{margin:0 0 .5rem;padding-left:1.25rem;}
+  .rg-steps li{margin:.12rem 0;}
+  .rg-ctl{margin:.25rem 0 .7rem;font-size:.92rem;}
+  .rg-how kbd{font-family:var(--f-mono);font-size:.78em;padding:0 .3rem;margin:0 .06rem;border:1px solid var(--hair);border-bottom-width:2px;border-radius:3px;background:var(--ground);}
+  .rg-modes{display:grid;gap:.5rem;grid-template-columns:minmax(0,1fr);}
+  .dossier.full .rg-modes{grid-template-columns:repeat(3,minmax(0,1fr));}
+  .rg-modes > div{padding:.55rem .7rem;border:1px solid var(--hair);border-left:3px solid var(--accent);border-radius:2px;background:var(--ground);}
+  .rg-modes b{display:block;font-family:var(--f-mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;}
+  .rg-modes p{margin:.25rem 0 0;font-size:.9rem;}
+
+  /* ---- photo viewer ---- */
+  img.zoomable{cursor:zoom-in;}
+  img.zoomable:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+  html.lb-open{overflow:hidden;}
+  .lb{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:3.3rem 3.8rem 1.3rem;background:rgb(2 10 16 / .96);opacity:0;transition:opacity .2s ease;}
+  .lb.on{opacity:1;}
+  .lb[hidden]{display:none;}
+  .lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:.65rem;max-width:100%;max-height:100%;}
+  .lb-img{display:block;max-width:100%;max-height:calc(100vh - 8.5rem);max-height:calc(100dvh - 8.5rem);width:auto;height:auto;border-radius:2px;background:#F3F8F9;box-shadow:0 24px 70px -24px #000;}
+  .lb-cap{max-width:52rem;margin:0;text-align:center;color:#DDEBF0;font-size:.9rem;line-height:1.45;}
+  .lb-cap[hidden]{display:none;}
+  .lb-n{position:absolute;top:1.05rem;left:1.1rem;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;color:#8FB9C6;}
+  .lb-btn{position:absolute;background:rgb(4 19 28 / .78);border:1px solid #234b5c;color:#DDEBF0;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:.4rem .7rem;border-radius:2px;cursor:pointer;}
+  .lb-btn:hover,.lb-btn:focus-visible{border-color:#FF62A8;color:#FF62A8;outline:none;}
+  .lb-btn[hidden]{display:none;}
+  .lb-x{top:.7rem;right:.8rem;}
+  .lb-prev,.lb-next{top:50%;transform:translateY(-50%);font-size:.9rem;padding:.95rem .75rem;}
+  .lb-prev{left:.6rem;}
+  .lb-next{right:.6rem;}
+  @media (max-width:620px){ .lb{padding:3.2rem .5rem 1rem;} .lb-prev,.lb-next{padding:.8rem .55rem;} }
+
+  /* ---- first visit: the simulations ---- */
+  .sims{position:fixed;z-index:30;right:1rem;bottom:1rem;width:min(22rem,calc(100vw - 2rem));padding:.85rem .95rem .8rem;background:var(--ground);color:var(--ink);border:1px solid var(--hair);border-top:3px solid var(--accent);border-radius:4px;box-shadow:0 18px 50px -20px rgb(0 0 0 / .6);opacity:0;transform:translateY(1rem);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.8,.2,1);}
+  .sims.on{opacity:1;transform:none;}
+  .sims[hidden],html.dossier-open .sims,html.lb-open .sims{display:none;}
+  .sims-x{position:absolute;top:.3rem;right:.35rem;background:none;border:0;color:var(--ink-3);font-size:1.3rem;line-height:1;padding:.3rem .45rem;cursor:pointer;}
+  .sims-x:hover,.sims-x:focus-visible{color:var(--accent);}
+  .sims-k{margin:0;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);}
+  .sims-h{margin:.15rem 1.6rem .5rem 0;font-weight:600;font-size:.95rem;line-height:1.35;}
+  .sims-list{list-style:none;margin:0;padding:0;display:grid;gap:.22rem;}
+  .sims-list button{display:flex;justify-content:space-between;align-items:center;gap:.6rem;width:100%;text-align:left;padding:.3rem .6rem;background:var(--surface-2);border:1px solid var(--hair);border-radius:3px;color:var(--ink);font:inherit;font-size:.86rem;line-height:1.35;cursor:pointer;}
+  .sims-list button::after{content:"\2192";color:var(--accent);}
+  .sims-list button:hover,.sims-list button:focus-visible{border-color:var(--accent);outline:none;}
+  .sims-f{margin:.55rem 0 0;font-size:.76rem;color:var(--ink-3);}
+  @media (max-width:560px){ .sims{left:.6rem;right:.6rem;bottom:.6rem;width:auto;} }
+
   @media (prefers-reduced-motion: reduce){
     *{animation:none !important;transition:none !important;}
   }
