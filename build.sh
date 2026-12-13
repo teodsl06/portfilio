@@ -22,7 +22,7 @@ cd "$(dirname "$0")"
 : "${KENYA_ARTIFACT_URL:=https://teodsl06.github.io/portfolio/kenya.html}"
 : "${SITE_URL:=https://teodsl06.github.io/portfolio}"
 
-page_head () { # $1 = title, $2 = description
+page_head () { # $1 = title, $2 = description, $3 = page URL
   cat <<TOP
 <!doctype html>
 <html lang="en">
@@ -34,7 +34,12 @@ page_head () { # $1 = title, $2 = description
 <meta property="og:title" content="$1">
 <meta property="og:description" content="$2">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://teodsl06.github.io/portfolio/assets/portrait.jpg">
+<meta property="og:url" content="$3">
+<meta property="og:image" content="https://teodsl06.github.io/portfolio/assets/share-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Teodoro Leite, mechanical engineering, aerospace and robotics, Boston University">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>%E2%9A%93</text></svg>">
 TOP
 }
@@ -42,8 +47,8 @@ TOP
 HOME_DESC="Teodoro Leite - mechanical engineering student at Boston University, concentrating in aerospace and robotics. Perception, navigation and charting for autonomous vessels."
 KENYA_DESC="Hydraulics, pump sizing, filter media and solar for a borehole water system serving 1,100 people at Ogiek Secondary School, Keringet, Kenya."
 
-{ page_head "Teodoro Leite" "$HOME_DESC"; cat _head.html; echo '</head><body>'; cat _body.html; echo '</body></html>'; } > index.html.tmp
-{ page_head "Ogiek Borehole System" "$KENYA_DESC"; sed 's|<title>Teodoro Leite</title>|<title>Ogiek Borehole System</title>|' _head.html; echo '</head><body>'; cat _kenya.html; echo '</body></html>'; } > kenya.html.tmp
+{ page_head "Teodoro Leite" "$HOME_DESC" "https://teodsl06.github.io/portfolio/"; cat _head.html; echo '</head><body>'; cat _body.html; echo '</body></html>'; } > index.html.tmp
+{ page_head "Ogiek Borehole System" "$KENYA_DESC" "https://teodsl06.github.io/portfolio/kenya.html"; sed 's|<title>Teodoro Leite</title>|<title>Ogiek Borehole System</title>|' _head.html; echo '</head><body>'; cat _kenya.html; echo '</body></html>'; } > kenya.html.tmp
 
 cat _head.html _body.html > artifact.html.tmp
 { sed 's|<title>Teodoro Leite</title>|<title>Ogiek Borehole System</title>|' _head.html; cat _kenya.html; } > kenya-artifact.html.tmp
